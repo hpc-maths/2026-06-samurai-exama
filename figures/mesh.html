@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>samurai mesh builder</title>
+    <style>
+  :root {
+    --leaf0:#5B8A82; --leaf1:#C9A227; --leaf2:#E8633A;
+    --ink:#2E3A40; --bg:#f7f9fa; --panel:#ffffff; --border:#d8dee2;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+    color:var(--ink); background:var(--bg); height:100vh;
+    display:grid; grid-template-columns:430px 1fr; grid-template-rows:auto 1fr;
+    grid-template-areas:"head head" "edit view";
+  }
+  header {
+    grid-area:head; padding:12px 18px; background:var(--panel);
+    border-bottom:1px solid var(--border); display:flex; align-items:center; gap:16px;
+  }
+  header h1 { font-size:16px; margin:0; font-weight:700; }
+  header .hint { font-size:12px; color:#6b7780; }
+  button {
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid var(--border); background:#fff; color:var(--ink);
+    border-radius:6px; padding:6px 12px;
+  }
+  button:hover { background:#eef2f4; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  #edit { grid-area:edit; display:flex; flex-direction:column; border-right:1px solid var(--border); }
+  #spec {
+    flex:1; resize:none; border:0; outline:0; padding:14px 16px;
+    font-family:'SF Mono',Menlo,Consolas,monospace; font-size:12.5px; line-height:1.5;
+    background:var(--panel); color:var(--ink); tab-size:2;
+  }
+  #err { padding:8px 16px; font-size:12px; color:#b3261e; background:#fdecea;
+         min-height:0; white-space:pre-wrap; display:none; }
+  #err.show { display:block; }
+  #view { grid-area:view; overflow:auto; display:flex; align-items:center;
+          justify-content:center; padding:24px; }
+  #view svg { max-width:100%; max-height:100%; height:auto; }
+  .toolbar { display:flex; gap:8px; align-items:center; margin-left:auto; }
+  .check { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600;
+           cursor:pointer; user-select:none; }
+</style>
+  </head>
+  <body>
+    <header>
+      <h1>samurai · mesh builder</h1>
+      <span class="hint">Décris des intervalles <code>{level, y, x:[start,end[,
+          value}</code> → maillage + valeurs au centre</span>
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="rulers"> Règles
+          d'indices</label>
+        <button id="reset">Exemple</button>
+        <button id="dl" class="primary">Télécharger le SVG</button>
+      </div>
+    </header>
+
+    <div id="edit">
+      <textarea id="spec" spellcheck="false"></textarea>
+      <div id="err"></div>
+    </div>
+
+    <div id="view"></div>
+
+    <script>
+// ============================================================================
+//  CŒUR DE RENDU  —  pur (aucune dépendance), réutilisable en dehors de cette page.
+//  buildMeshSVG(spec) -> chaîne SVG.
+// ============================================================================
+
+const PALETTE = ['#5B8A82', '#C9A227', '#E8633A', '#7B5EA7', '#3E92CC', '#2A9D8F'];
+
+// Résout la valeur affichée au centre d'une maille.
+//  - "x" / "y" / "level" : indices ; un nombre ou une chaîne : constante ;
+//  - un tableau : une valeur par maille de l'intervalle (indexée depuis start) ;
+//  - omis : l'indice x (style figure samurai). "" ou null : rien.
+function resolveValue(value, x, y, level, i) {
+  if (value === undefined) return x;
+  if (value === null || value === '') return '';
+  if (Array.isArray(value)) return value[i] ?? '';
+  if (value === 'x') return x;
+  if (value === 'y') return y;
+  if (value === 'level') return level;
+  return value;
+}
+
+function buildMeshSVG(spec) {
+  const level0 = spec.level0 ?? 4;            // nb de mailles/côté au niveau 0
+  const S      = spec.size   ?? 672;          // côté du domaine en px
+  const pad    = spec.pad    ?? 12;
+  const inset  = spec.inset  ?? 3;            // espacement entre mailles
+  const radius = spec.radius ?? 3;
+  const palette = spec.palette ?? PALETTE;
+  const rulers = !!spec.rulers;              // afficher les règles d'indices ?
+  const ruleAlpha = spec.ruleAlpha ?? 0.18;  // opacité du fond des règles
+  const intervals = spec.intervals || [];
+  const unit = S / level0;                    // px d'une maille de niveau 0
+
+  // Niveaux présents -> hiérarchie 0..maxLevel
+  const maxLevel = intervals.reduce((m, i) => Math.max(m, i.level ?? 0), 0);
+  const nL = maxLevel + 1;
+  const nCells = l => level0 * Math.pow(2, l);
+
+  // --- mise en page (réserve la place des règles si activées) ---
+  const SW = 48, STRIP_H = 40, GAP1 = 30, GAP2 = 26;
+  const sidebarW = rulers ? nL * SW : 0;
+  const ox = pad + (rulers ? sidebarW + GAP1 : 0);  // origine x du maillage
+  const oy = pad;                                    // origine y du maillage
+  const by = oy + S + GAP2;                           // haut de la bande x / légende
+
+  const ruleFS = l => Math.max(11, Math.min(22, Math.round(24 / Math.pow(1.25, l))));
+  const ruleSW = l => Math.max(1, 2.2 - l * 0.5);
+
+  // Une cellule de règle : couleur de la maille du niveau + alpha, bord ardoise, label centré.
+  function ruleCell(x, y, w, h, level, label) {
+    let s = `<rect class="cell" x="${x.toFixed(1)}" y="${y.toFixed(1)}" ` +
+      `width="${w.toFixed(1)}" height="${h.toFixed(1)}" ` +
+      `fill="${palette[level % palette.length]}" fill-opacity="${ruleAlpha}" ` +
+      `stroke-width="${ruleSW(level)}"/>`;
+    if (label !== '' && label != null)
+      s += `<text class="rule" x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2).toFixed(1)}" ` +
+        `font-size="${ruleFS(level)}">${label}</text>`;
+    return s;
+  }
+
+  const groups = [];
+
+  // ---- maillage ----
+  const mesh = [];
+  for (const itv of intervals) {
+    const lvl = itv.level ?? 0;
+    const cs  = unit / Math.pow(2, lvl);       // taille d'une maille de ce niveau
+    const [xs, xe] = itv.x;
+    const y = itv.y ?? 0;
+    const color = itv.color ?? palette[lvl % palette.length];
+    const fs = Math.max(10, Math.round(36 / Math.pow(1.45, lvl)));
+    for (let x = xs; x < xe; x++) {
+      const px = ox + x * cs;
+      const py = oy + (S - (y + 1) * cs);      // y vers le haut
+      mesh.push(
+        `<rect x="${(px + inset).toFixed(1)}" y="${(py + inset).toFixed(1)}" ` +
+        `width="${(cs - 2 * inset).toFixed(1)}" height="${(cs - 2 * inset).toFixed(1)}" ` +
+        `rx="${radius}" fill="${color}"/>`);
+      const v = resolveValue(itv.value, x, y, lvl, x - xs);
+      if (v !== '' && v !== null && v !== undefined)
+        mesh.push(
+          `<text class="leaf" x="${(px + cs / 2).toFixed(1)}" y="${(py + cs / 2).toFixed(1)}" ` +
+          `font-size="${fs}">${v}</text>`);
+    }
+  }
+  groups.push(`<g id="mesh">\n    ${mesh.join('\n    ')}\n  </g>`);
+
+  if (rulers) {
+    // ---- colonne de gauche : coordonnée y, une colonne par niveau ----
+    const side = [];
+    for (let l = 0; l < nL; l++) {
+      const n = nCells(l), ch = S / n, cx = pad + l * SW;
+      for (let i = 0; i < n; i++)            // i=0 en haut -> label n-1-i
+        side.push(ruleCell(cx, oy + i * ch, SW, ch, l, n - 1 - i));
+    }
+    groups.push(`<g id="sidebar">\n    ${side.join('\n    ')}\n  </g>`);
+
+    // ---- bande du bas : coordonnée x, une ligne par niveau (fin en haut) ----
+    const strip = [];
+    for (let r = 0; r < nL; r++) {
+      const l = maxLevel - r, n = nCells(l), cw = S / n, y = by + r * STRIP_H;
+      for (let i = 0; i < n; i++)
+        strip.push(ruleCell(ox + i * cw, y, cw, STRIP_H, l, i));
+    }
+    groups.push(`<g id="xstrip">\n    ${strip.join('\n    ')}\n  </g>`);
+
+    // ---- légende "level" (sous la colonne de gauche) ----
+    const leg = [];
+    for (let c = 0; c < nL; c++)              // ligne du haut : 0..maxLevel
+      leg.push(ruleCell(pad + c * SW, by, SW, STRIP_H, c, c));
+    for (let r = 1; r < nL; r++)              // colonne de droite : maxLevel..0
+      leg.push(ruleCell(pad + (nL - 1) * SW, by + r * STRIP_H, SW, STRIP_H, nL - 1 - r, nL - 1 - r));
+    if (nL > 1) {                             // bloc fusionné "level"
+      const lw = (nL - 1) * SW, lh = (nL - 1) * STRIP_H;
+      leg.push(
+        `<rect class="cell" x="${pad}" y="${by + STRIP_H}" width="${lw}" height="${lh}" ` +
+        `fill="#F2F4F5" stroke-width="2.2"/>` +
+        `<text class="rule" x="${pad + lw / 2}" y="${by + STRIP_H + lh / 2}" ` +
+        `font-size="${Math.round(STRIP_H * 0.45)}" font-style="italic">level</text>`);
+    }
+    groups.push(`<g id="legend">\n    ${leg.join('\n    ')}\n  </g>`);
+  }
+
+  const W = ox + S + pad;
+  const H = rulers ? (by + nL * STRIP_H + pad) : (oy + S + pad);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" ` +
+    `font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-weight="700">\n` +
+    `  <style>\n` +
+    `    text { text-anchor:middle; dominant-baseline:central; }\n` +
+    `    text.leaf { fill:#ffffff; }\n` +
+    `    text.rule { fill:#2E3A40; }\n` +
+    `    rect.cell { stroke:#2E3A40; }\n` +
+    `  </style>\n  ` +
+    groups.join('\n  ') +
+    `\n</svg>`;
+}
+
+// ============================================================================
+//  UI
+// ============================================================================
+
+// Spec d'exemple : reproduit le maillage de figures/2d_example_xcoords.
+const EXAMPLE = {
+  level0: 4,
+  size: 672,
+  rulers: true,
+  intervals: [
+    // --- niveau 0 (sauge) ---
+    { level: 0, y: 3, x: [0, 3], value: "x" },
+    { level: 0, y: 2, x: [0, 1], value: "x" },
+    { level: 0, y: 2, x: [3, 4], value: "x" },
+    { level: 0, y: 1, x: [0, 1], value: "x" },
+    { level: 0, y: 1, x: [3, 4], value: "x" },
+    { level: 0, y: 0, x: [0, 4], value: "x" },
+    // --- niveau 1 (ambre) ---
+    { level: 1, y: 7, x: [6, 7], value: "x" },
+    { level: 1, y: 6, x: [6, 8], value: "x" },
+    { level: 1, y: 5, x: [2, 4], value: "x" },
+    { level: 1, y: 5, x: [5, 6], value: "x" },
+    { level: 1, y: 4, x: [2, 6], value: "x" },
+    { level: 1, y: 3, x: [2, 6], value: "x" },
+    { level: 1, y: 2, x: [2, 6], value: "x" },
+    // --- niveau 2 (corail) ---
+    { level: 2, y: 15, x: [14, 16], value: "x" },
+    { level: 2, y: 14, x: [14, 16], value: "x" },
+    { level: 2, y: 11, x: [8, 10], value: "x" },
+    { level: 2, y: 10, x: [8, 10], value: "x" }
+  ]
+};
+
+const ta = document.getElementById('spec');
+const view = document.getElementById('view');
+const err = document.getElementById('err');
+const rulersBox = document.getElementById('rulers');
+
+function render() {
+  let spec;
+  try {
+    spec = JSON.parse(ta.value);
+  } catch (e) {
+    err.textContent = 'JSON invalide : ' + e.message;
+    err.classList.add('show');
+    return;
+  }
+  spec.rulers = rulersBox.checked;            // la case pilote les règles
+  try {
+    view.innerHTML = buildMeshSVG(spec);
+    err.classList.remove('show');
+  } catch (e) {
+    err.textContent = 'Erreur de rendu : ' + e.message;
+    err.classList.add('show');
+  }
+}
+
+function load(obj) {
+  rulersBox.checked = !!obj.rulers;
+  ta.value = JSON.stringify(obj, null, 2);
+  render();
+}
+
+ta.addEventListener('input', render);
+rulersBox.addEventListener('change', render);
+document.getElementById('reset').addEventListener('click', () => load(EXAMPLE));
+document.getElementById('dl').addEventListener('click', () => {
+  const svg = view.querySelector('svg');
+  if (!svg) return;
+  const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mesh.svg';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+load(EXAMPLE);
+</script>
+  </body>
+</html>
