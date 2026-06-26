@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="talk_files/libs/clipboard/clipboard.min.js"></script>
+<script src="talk_files/libs/quarto-html/tabby.min.js"></script>
+<script src="talk_files/libs/quarto-html/popper.min.js"></script>
+<script src="talk_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="talk_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="talk_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="talk_files/libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.27">
+
+  <meta name="author" content="Loïc Gouarin">
+  <title>samurai</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="talk_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="talk_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="talk_files/libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="css/light.css">
+  <link href="talk_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="talk_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="talk_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="talk_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">samurai</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Loïc Gouarin 
+</div>
+        <p class="quarto-title-affiliation">
+            HPC@Maths team <br> CMAP / CNRS - Ecole polytechnique
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="patched-based-representation" class="slide level2">
+<h2>Patched-based representation</h2>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- <div style="position: absolute; top: 50%; transform: translate(0, 10%); text-align: center;">
+
+:::{.row}
+::::{.col-4 .align-self-center}
+![](figures/logo.png)
+::::
+::::{.col .align-self-center}
+<h4>samurai</h4>
+::::
+:::
+</div> -->
+<div class="center-page-vertically-2 lh-lg">
+<div class="row">
+<div class="col">
+<div title="Advantages">
+<div class="callout callout-tip no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Advantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>compact data structure</li>
+<li>rectangular zones work well for tiling and optimizing caches</li>
+<li>efficient to work with neighbors and the different levels</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div title="Disadvantages">
+<div class="callout callout-important no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Disadvantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>requires more cells than necessary
+<ul>
+<li>grid hierarchy: overlapping</li>
+<li>larger refinement zone</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-4 align-self-center">
+<p><img data-src="figures/patch_based.png"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="cell-based-representation" class="slide level2">
+<h2>Cell-based representation</h2>
+<div class="center-page-vertically-2 lh-lg">
+<div class="row">
+<div class="col">
+<div title="Advantages">
+<div class="callout callout-tip no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Advantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>no grids hierarchy</li>
+<li>keep only needed cells</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div title="Disadvantages">
+<div class="callout callout-important no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Disadvantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>more difficult to find the neighbors</li>
+<li>more difficult to work with the different levels</li>
+<li>tree-like structure</li>
+<li>more difficult to add ghost cells hierarchy</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-4 align-self-center">
+<p><img data-src="figures/cell_based.png"></p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>If we look at all the open source software specializing in dynamic mesh adaptation, there are two main families: - patch-based, which is a hierarchical representation of the mesh: layers are placed on top of layers - cell-based, which is a flat representation of the mesh</p>
+<p>Each has its advantages and disadvantages: - patch-based has rectangular zones for tiling and optimizing caches. But it generally requires more cells than necessary. - cell-based requires far fewer cells but requires a tree-like structure, which means that you lose the good memory locality you had with patch-based. We use space filling curves such as Morton or Hilbert to find an acceptable locality.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="adaptive-methods" class="slide level2">
+<h2>Adaptive methods</h2>
+<div class="center-page-vertically-2 lh-lg">
+<div class="row">
+<div class="col">
+<div class="h3">
+<p>AMR</p>
+</div>
+<div title="Advantages">
+<div class="callout callout-tip no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Advantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>based on heuristic criteria (gradient, second derivative, …)</li>
+<li>easy to implement</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div title="Disadvantages">
+<div class="callout callout-important no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Disadvantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>physical problem understanding is important</li>
+<li>add potentially more cells that needed</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col">
+<div class="h3">
+<p>MRA</p>
+</div>
+<div title="Advantages">
+<div class="callout callout-tip no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Advantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>based on wavelet decomposition</li>
+<li>error control</li>
+<li>independent of the physical problem</li>
+<li>only needed cells</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div title="Disadvantages">
+<div class="callout callout-important no-icon callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Disadvantages</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>difficult to implement with the current data structures</li>
+<li>can be costly</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ---
+
+:::{.center-page .h1}
+Can we have a data structure that takes the advantages of both and well suited to implement various adaptive mesh refinement methods ?
+::: -->
+<!-- ## Open source software
+
+:::::{.center-page}
+
+::: {.fs-5}
+| Name    | Data structure | Adaptation criteria | Time scheme                     | Load balancing               |
+|---------|----------------|---------------------|---------------------------------|------------------------------|
+| AMReX   | block          | heuristic           | global/local                    | SFC                          |
+| Dendro  | tree           | wavelet             | global                          | SFC                          |
+| Dyablo  | tree           | heuristic           | global                          | SFC                          |
+| Peano   | tree           | -                   | -                               | SFC                          |
+| P4est   | tree           | -                   | -                               | SFC                          |
+| samurai | interval       | heuristic/wavelet   | RK/splitting/IMEX<br>time-space/code coupling               | SFC/diffusion algorithm      |
+:::
+
+::: {.text-center .color .mt-5 .fragment}
+*samurai: create a unified framework for testing a whole range<br class='m-0'>of mesh adaptation methods with the latest generation of numerical schemes.*
+:::
+:::::
+
+:::{.notes}
+Here's an overview of the software we think is interesting to look at today.
+
+Peano and p4est don't have any adaptation or time-scheme criteria, as they are software programs specializing solely in mesh management.
+::: -->
+<!-- ---
+
+:::{.center-page}
+::::{.row}
+:::::{.col-6}
+![](figures/logo.png)
+::::::
+::::::{.col-6 .align-self-center .text-end}
+:::{.h1 .title-talk}
+Samurai
+:::
+::::::
+::::
+::: -->
+</section>
+<section id="design-principles" class="slide level2">
+<h2>Design principles</h2>
+<div class="center-page-vertically lh-lg">
+<ul>
+<li>Compress the mesh according to the level-wise spatial connectivity along each Cartesian axis.</li>
+<li>Achieve fast look-up for a cell into the structure, especially for parents and neighbors.</li>
+<li>Maximize the memory contiguity of the stored data to enable caching and vectorization.</li>
+<li>Manage and facilitate complex operations between meshes (numerical schemes, MRA, …).</li>
+</ul>
+<p><img data-src="figures/logo.png" style="width:20.0%"></p>
+</div>
+</section>
+<section id="an-overview-of-the-data-structure" class="slide level2">
+<h2>An overview of the data structure</h2>
+<div class="row">
+<div class="col-5">
+<p><img data-src="figures/2d_example.png"></p>
+</div>
+<div class="col text-center align-self-center">
+<p><span class="interval_symb">[</span> <span class="interval_bound">start</span> <span class="interval_symb">,</span> <span class="interval_bound">end</span> <span class="interval_symb">) @ </span> <span class="interval_offset">offset</span></p>
+</div>
+</div>
+<aside class="notes">
+<p>We illustrate the samurai data structure, starting with a 2D problem to see all the components. The data structure is fully recursive and can therefore handle Nd Cartesian meshes.</p>
+<p>The main element of samurai is an interval modeled by its beginning and non-included end. There’s also an offset parameter that will serve us in two different ways. We’ll come back to this later.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="an-overview-of-the-data-structure-1" class="slide level2">
+<h2>An overview of the data structure</h2>
+<div class="row">
+<div class="col-4">
+<p><img data-src="figures/2d_example_xcoords.png"></p>
+</div>
+<div class="col-2 fragment" data-fragment-index="1">
+<p><img data-src="figures/2d_example_ycoords.png" height="254"></p>
+</div>
+<div class="col align-self-center border border-2 m-2 p-2">
+
+    <ul class="myclass">
+        <li class="color_0"><strong>Level 0</strong></li>
+        <ul>
+            <li>x: [0, 4[, [0, 1[, [3, 4[, [0, 1[, [3, 4[, [0,
+                3[</li>
+            <li class="fragment" data-fragment-index="1">y: [0, 4[ </li>
+            <li class="fragment" data-fragment-index="2">y-offset: [0, 1, 3, 5, 6]</li>
+        </ul>
+        <li class="color_1"><strong>Level 1</strong></li>
+        <ul>
+            <li>x: [2, 6[, [2, 6[, [2, 4[, [5, 6[, [2, 6[, [6, 8[,
+                [6, 7[</li>
+            <li class="fragment" data-fragment-index="1">y: [2, 8[</li>
+            <li class="fragment" data-fragment-index="2">y-offset = [0, 1, 2, 4, 5, 6, 7]</li>
+        </ul>
+        <li class="color_2"><strong>Level 2</strong></li>
+        <ul>
+            <li>x: [8, 10[, [8, 10[, [14, 16[, [14, 16[</li>
+            <li class="fragment" data-fragment-index="1">y: [8, 10[, [14, 16[</li>
+            <li class="fragment" data-fragment-index="2">y-offset: [0, 1, 2, 3, 4]</li>
+        </ul>
+    </ul>
+</div>
+
+</div>
+<aside class="notes">
+<p>The first thing we’re going to do is go through each level and each y-component, and look at the set of contiguous cells along the x-axis to construct intervals.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="identify-the-different-types-of-cells" class="slide level2">
+<h2>Identify the different types of cells</h2>
+<video data-autoplay="" src="videos/identify_0000.mp4">
+<aside class="notes">
+<p>During the calculation, we’ll adapt the mesh to give us this type of configuration. We’ll need several additional cells to advance our equations in time, but also to adapt the mesh over time.</p>
+<p>Here we only have the mesh cells called leaves when you’re in a tree configuration.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</video></section>
+<section id="identify-the-different-types-of-cells-1" class="slide level2">
+<h2>Identify the different types of cells</h2>
+<video data-autoplay="" src="videos/identify_0001.mp4">
+<aside class="notes">
+<p>Generally, you have a spatial scheme with a stencil, so we need to add cells called ghosts on either side of our intervals.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</video></section>
+<section id="identify-the-different-types-of-cells-2" class="slide level2">
+<h2>Identify the different types of cells</h2>
+<video data-autoplay="" src="videos/identify_0002.mp4">
+<aside class="notes">
+<p>There are two ways of looking at it: you can try to store only the ghost cell intervals. As you can see, the list can be quite large, especially if our mesh is quite fragmented. So we’ve lost some data compression, even though that’s what we were selling. Can we do better?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</video></section>
+<section id="identify-the-different-types-of-cells-3" class="slide level2">
+<h2>Identify the different types of cells</h2>
+<video data-autoplay="" src="videos/identify_0003.mp4">
+<aside class="notes">
+<p>If we group together cells called leaves and ghosts, we have a much more compact version. We can even say that it’s more compact than the version with leaves, because it allows interval merging.</p>
+<p>But this leads to another problem: if we use this set, how do we find our ghosts?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</video></section>
+<section id="algebra-of-sets" class="slide level2">
+<h2>Algebra of sets</h2>
+<div class="text-center">
+<p><img class="border border-2" src="figures/mesh_all.png" width="400px"><span>\</span> <img class="border border-2" src="figures/mesh.png" width="400px"></p>
+<p><span>=</span></p>
+<p><img class="border border-2" src="figures/mesh_ghost.png" width="400px"></p>
+</div>
+</section>
+<section id="algebra-of-sets-1" class="slide level2">
+<h2>Algebra of sets</h2>
+<p>The search of an admissible set is recursive. The algorithm starts from the last dimension (y in 2d, z in 3d,…).</p>
+<div class="my-3">
+<p>The available operators in samurai are for now</p>
+</div>
+<div class="lh-lg">
+<ul>
+<li>the <span>intersection</span> of sets,</li>
+<li>the <span>union</span> of sets,</li>
+<li>the <span>difference</span> between two sets,</li>
+<li>the <span>translation</span> of a set,</li>
+<li>the <span>projection</span> of a set.</li>
+</ul>
+</div>
+<aside class="notes">
+<p>The search for an admissible set is completely recursive. We’ll start by searching in the largest dimension and if we don’t find anything we’ll stop.</p>
+<p>If an admissible interval is found, we look at it in the lower dimension, which means we manipulate very few intervals because we’re only looking at a subset.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="usage-example-find-jumps" class="slide level2">
+<h2>Usage example: find jumps</h2>
+<div class="center-page">
+<div class="row">
+<div class="col-6">
+<video data-autoplay="" loop="" src="videos/jump.mp4">
+</video></div>
+<div class="col-6 align-self-center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href=""></a><span class="kw">auto</span> jump_set <span class="op">=</span> intersection<span class="op">(</span></span>
+<span id="cb1-2"><a href=""></a>                    translate<span class="op">(</span>mesh<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">{</span><span class="dv">1</span><span class="op">}).</span>on<span class="op">(</span><span class="dv">0</span><span class="op">),</span></span>
+<span id="cb1-3"><a href=""></a>                    mesh<span class="op">[</span><span class="dv">0</span><span class="op">]</span></span>
+<span id="cb1-4"><a href=""></a>                <span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="usage-example-the-projection-operator" class="slide level2">
+<h2>Usage example: the projection operator</h2>
+<div class="center-page">
+<div class="row">
+<div class="col-6">
+<video data-autoplay="" src="videos/projection.mp4">
+</video></div>
+<div class="col-6 fragment align-self-center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href=""></a><span class="kw">auto</span> proj_set <span class="op">=</span> intersection<span class="op">(</span>mesh<span class="op">[</span>level<span class="op">],</span> mesh<span class="op">[</span>level <span class="op">+</span> <span class="dv">1</span><span class="op">])</span></span>
+<span id="cb2-2"><a href=""></a>          <span class="op">.</span>on<span class="op">(</span>level<span class="op">);</span></span>
+<span id="cb2-3"><a href=""></a></span>
+<span id="cb2-4"><a href=""></a>proj_set<span class="op">([&amp;](</span><span class="kw">auto</span> i<span class="op">)</span></span>
+<span id="cb2-5"><a href=""></a><span class="op">{</span></span>
+<span id="cb2-6"><a href=""></a>    u<span class="op">(</span>level<span class="op">,</span> i<span class="op">)</span> <span class="op">=</span> <span class="fl">0.5</span><span class="op">*(</span>u<span class="op">(</span>level<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">*</span>i<span class="op">)</span> <span class="op">+</span> u<span class="op">(</span>level<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">*</span>i<span class="op">+</span><span class="dv">1</span><span class="op">));</span></span>
+<span id="cb2-7"><a href=""></a><span class="op">});</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<!-- ## Compression rates
+
+![](figures/p4est_3.png)
+
+## Compression rates
+
+::: {.center-page .fs-5}
+| Level | Num. of cells | p4est       | samurai (leaves) | samurai (all) | ratio  |
+|-------|---------------|-------------|------------------|---------------|--------|
+| $9$   | 66379         | 2.57 Mb     | 33.68 Kb         | 121 Kb        | 21.24  |
+| $10$  | 263767        | 10.25 Mb    | 66.64 Kb         | 236.8 Kb      | 43.28  |
+| $11$  | 1051747       | 40.96 Mb    | 132.36 Kb        | 467.24 Kb     | 87.66  |
+| $12$  | 4200559       | 163.75 Mb   | 263.6 Kb         | 927 Kb        | 176.64 |
+| $13$  | 16789627      | 654.86 Mb   | 525.9 Kb         | 1.85 Mb       | 353.98 |
+| $14$  | 67133575      | 2.61 Gb     | 1.05 Mb          | 3.68 Mb       | 709.24 |
+:::
+
+:::{.notes}
+We can see here that the mesh is very compressed compared to a version using a tree structure.
+
+The total size of the mesh is multiplied by just under 4, as we build different meshes to handle ghost cells and prediction cells.
+
+What's important to note is that in a parallel context, it doesn't cost much for each process to have the meshes of its neighboring domains.
+:::
+
+## Other features
+
+:::{.center-page-vertically .lh-lg}
+- Loop algorithms over the levels and the cells
+- Simplified access operator
+- Reconstruct a value anywhere even if the cell doesn't exist
+- Helper classes to construct complex meshes
+- Helper classes to construct schemes for explicit and implicit usage
+- Helper classes to construct N-D operators and expressions using xtensor or Eigen
+- MPI support
+- HDF5 support
+::: -->
+</section>
+<section id="roadmap" class="slide level2">
+<h2>Roadmap</h2>
+<div class="text-center">
+<p><img data-src="figures/roadmap.png"></p>
+</div>
+<aside class="notes">
+<p>Here’s the samurai roadmap for the coming months and probably years.</p>
+<p>We now have the possibility of changing the containers in which our fields are stored. We did this so that we could start using Kokkos. So we’d be very interested in working with the people at Cexa on this.</p>
+<p>We have received several funding packages that have enabled us to hire two research engineers.</p>
+<p>As part of NumPEx, we also have an engineer position to work on the I/O part of AMR methods in collaboration with Dyablo developers.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="parallelism-in-samurai" class="slide level2">
+<h2>Parallelism in samurai</h2>
+<div class="columns">
+<div class="column">
+<div class="text-center">
+<p><span><strong>CPU</strong></span></p>
+</div>
+<ul>
+<li>MPI implementation</li>
+<li>Algebra of set gives the data to exchange</li>
+<li>Various load balancing strategies (WIP)
+<ul>
+<li>SFC
+<ul>
+<li>Hilbert</li>
+<li>Morton</li>
+</ul></li>
+<li>diffusion</li>
+<li>Metis</li>
+<li>Scotch</li>
+</ul></li>
+</ul>
+</div><div class="column">
+<div class="text-center">
+<p><span><strong>GPU</strong></span></p>
+</div>
+<ul>
+<li>POC (3 months of work)
+<ul>
+<li>Two strategies
+<ul>
+<li>the mesh and the algebra of set keep on the CPU</li>
+<li>the mesh and an adapted algebra is on the GPU</li>
+</ul></li>
+<li>Identify the bottlenecks and the difficulties</li>
+</ul></li>
+</ul>
+<p>Future collaboration with NVIDIA</p>
+</div></div>
+</section>
+<section>
+<section id="numpex-interactions" class="title-slide slide level1 center">
+<h1>NumPEx interactions</h1>
+
+</section>
+<section id="high-order-space-time-coupling-hpc-library" class="slide level2">
+<h2>High-order Space-Time Coupling HPC Library</h2>
+<div class="columns">
+<div class="column">
+<p><strong>Project Overview</strong></p>
+<ul>
+<li>Development of a high-order space-time coupling HPC library for multiphysics applications</li>
+<li>Numerical analysis of the multistep coupling scheme in terms of precision and stability</li>
+<li>Implemented in CwIPI² C++ library</li>
+</ul>
+</div><div class="column">
+<p><img data-src="figures/coupling.png" style="width:70.0%"></p>
+</div></div>
+<div class="row">
+<div class="col">
+<video data-autoplay="" loop="true" src="videos/animation.mp4">
+</video></div>
+<div class="col align-self-center">
+<p><strong>Key Achievements</strong></p>
+<ul>
+<li>Dynamic time step adaptation capability</li>
+<li>Demonstrated on conjugate heat transfer test case (solid-fluid)</li>
+<li>Uses dimensionless equations for both systems</li>
+</ul>
+</div>
+</div>
+<div class="text-center">
+<p><strong>Antoine Simon - PhD thesis funded by NumPEx in collaboration with ONERA</strong></p>
+</div>
+<div class="text-center">
+<p>A. Asad, L. François, L. Gouarin, M. Massot</p>
+</div>
+</section>
+<section id="high-resolution-methods-with-error-control" class="slide level2">
+<h2>High-resolution methods with error control</h2>
+<div class="columns">
+<div class="column">
+<p><strong>Context</strong></p>
+<ul>
+<li>Multiscale reaction-diffusion-convection PDEs (combustion, stiff systems)</li>
+<li>Low-Lewis-number mixtures (hydrogen): thermo-diffusive instabilities</li>
+<li>Need an <em>a priori</em> control of errors both in <strong>time</strong> and <strong>space</strong></li>
+</ul>
+</div><div class="column">
+<p><strong>Objective</strong></p>
+<ul>
+<li>New generation of high-resolution methods with error control</li>
+<li>New generation of open-source simulation codes</li>
+<li>Applications: hydrogen risk (CEA), plasma &amp; solar physics, nonlinear chemistry</li>
+</ul>
+</div></div>
+<div class="columns">
+<div class="column">
+<p><strong>Approach</strong></p>
+<ul>
+<li>ImEx (Implicit/Explicit) additive Runge-Kutta schemes</li>
+<li>Controlled operator coupling instead of operator splitting</li>
+<li>Couple ImEx integrators with adaptive multiresolution (<code>samurai</code>, <code>ponio</code>)</li>
+<li>Discontinuous Galerkin + multiwavelets for local <span class="math inline">\(h\)</span>-<span class="math inline">\(p\)</span> control</li>
+</ul>
+</div><div class="column">
+<p><strong>Framework</strong></p>
+<ul>
+<li>M2 internship <span class="math inline">\(\rightarrow\)</span> PhD thesis: <strong>Fadel Kicha</strong></li>
+<li>Funded by NumPEx – EXA-MA project</li>
+<li>CMAP / HPC@Maths &amp; EM2C</li>
+<li>L. Gouarin, J. Massot, M. Massot, L. Series, C. Tenaud</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>This is an M2 internship subject within the EXA-MA project, aiming at high-resolution methods with a priori error control for stiff multiscale PDEs. The idea is to move from operator splitting to fully coupled ImEx Runge-Kutta integrators, and to combine them with adaptive multiresolution (samurai, ponio) and Discontinuous Galerkin schemes for an h-p control in space.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="exa-di-interaction---gt-block-structured-amr" class="slide level2">
+<h2>Exa-DI interaction - GT Block-structured AMR</h2>
+<div class="columns">
+<div class="column">
+<p><strong>Project overview</strong></p>
+<ul>
+<li>Identify open source software to compare</li>
+<li>Define physical problem suitable for AMR benchmarking</li>
+<li>Numerical scheme selection</li>
+<li>Establish performance metrics</li>
+</ul>
+<p><img data-src="./figures/double_mach_reflection.png"></p>
+</div><div class="column">
+<p><strong>Key achievements</strong></p>
+<ul>
+<li>First tests with Euler equations</li>
+<li>4 selected software
+<ul>
+<li>Dyablo</li>
+<li>samurai</li>
+<li>AthenaK</li>
+<li>Astro</li>
+</ul></li>
+</ul>
+<p><strong>Future Work</strong></p>
+<ul>
+<li>Define reference solutions (double mach reflection, Riemann problems,…)</li>
+<li>Compare accuracy and performance of the different AMR methods and codes</li>
+</ul>
+</div></div>
+</section>
+<section id="exa-dost-interaction---amr-io" class="slide level2">
+<h2>Exa-DOST interaction - AMR I/O</h2>
+<div class="columns">
+<div class="column">
+<p><strong>Objective</strong></p>
+<ul>
+<li>Identify I/O requirements for AMR libraries</li>
+<li>Define a common I/O strategy for both AMR libraries</li>
+<li>Allow data compression without or with loss</li>
+</ul>
+</div><div class="column">
+<p><strong>Methodology</strong></p>
+<ul>
+<li>Bibliography on wavelet compression</li>
+<li>Analysis of various formats for AMR data</li>
+</ul>
+</div></div>
+<div class="text-center">
+<p><strong>Sylvain Joube (Post-doc - 24 months - started Nov.&nbsp;2025)</strong></p>
+</div>
+<div class="text-center">
+<p>J. Bigot, M. Delorme, A. Durocher, L. Gouarin, M. Stauffert</p>
+</div>
+</section>
+<section id="exa-soft-interaction---task-based-parallelism" class="slide level2">
+<h2>Exa-SofT interaction - Task-based parallelism</h2>
+<div class="row">
+<div class="col">
+<p><strong>Objective</strong></p>
+<ul>
+<li>Express <code>samurai</code>’s adaptive computations as a StarPU task graph</li>
+<li>Target asynchronous and heterogeneous (CPU/GPU) execution</li>
+<li>Improve load balancing across refinement levels</li>
+</ul>
+</div>
+<div class="col text-center">
+<p><img data-src="./figures/starpu.png"></p>
+</div>
+</div>
+<div class="row">
+<div class="col">
+<p><strong>Methodology</strong></p>
+<ul>
+<li>Identify the right task granularity from the interval-based data structure (per level / per sub-domain)</li>
+<li>Delegate scheduling and dependencies to the StarPU runtime</li>
+</ul>
+</div>
+<div class="col">
+<p><strong>Involved Person</strong></p>
+<ul>
+<li><strong>Théo Grandsart</strong> (M2 internship - PhD funding secured)</li>
+<li>Nathalie Furmento</li>
+<li>Loic Gouarin</li>
+<li>Marc Massot</li>
+<li>Raymond Namyst</li>
+<li>Pierre-André Wacrenier</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="center-page">
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="people-involved">People involved</h3>
+<ul>
+<li>4 core developers</li>
+<li>users and developers communities</li>
+<li>Various collaborations and research programs</li>
+</ul>
+<div class="row text-center align-items-center">
+<div class="col">
+<p><img data-src="figures/numpex_logo.png" height="110"></p>
+</div>
+<div class="col">
+<p><img data-src="figures/cieds_ip_paris_logo.jpg" height="100"></p>
+</div>
+</div>
+<div class="row text-center align-items-center">
+<div class="col">
+<p><img data-src="figures/quantstack.png" height="50"></p>
+</div>
+<div class="col">
+<p><img data-src="figures/cea.png" height="80"></p>
+</div>
+</div>
+<div class="row text-center align-items-center">
+<div class="col">
+<p><img data-src="figures/onera_logo.png" height="40"></p>
+</div>
+<div class="col">
+<p><img data-src="figures/logo_nasa.jpg" height="95"></p>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<h3 id="real-world-applications">Real-World Applications</h3>
+<ul>
+<li>Interfacial flow simulation</li>
+<li>Simulation analysis on the Hydrogen risk</li>
+<li>Plasma discharges simulations</li>
+<li>Lithium battery simulation</li>
+<li>Combustion DNS</li>
+<li>Code coupling simulations</li>
+</ul>
+</div></div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="center-page">
+<div class="row align-items-center">
+<div class="col-4">
+<video data-autoplay="" loop="true" src="videos/ink.mp4">
+</video></div>
+<div class="col">
+<p><img data-src="figures/human.png"></p>
+</div>
+<div class="col-5">
+<p><img data-src="figures/lbm_test_case.png"></p>
+</div>
+</div>
+<div class="row align-items-center">
+<div class="col-4">
+<video data-autoplay="" loop="true" src="videos/bubble.mp4">
+</video></div>
+<div class="col">
+<p><img data-src="figures/plasma.png"></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="center-page">
+<div class="row">
+<div class="col-6">
+<p><img data-src="figures/logo.png"></p>
+</div>
+<div class="col-6 align-self-center text-end">
+<div class="h1 title-talk">
+<p>Samurai</p>
+</div>
+<p><a href="https://github.com/hpc-maths/samurai">https://github.com/hpc-maths/samurai</a></p>
+<div class="h1 title-talk">
+<p>Hands-on samurai</p>
+</div>
+<p><a href="https://hpc-maths.github.io/2025-hands-on-samurai/">https://hpc-maths.github.io/2025-hands-on-samurai</a></p>
+</div>
+</div>
+</div>
+<!-- ## Scientific Collaborations
+
+
+
+- Lattice Boltzmann methods and multiresolution - **Thomas Bellotti** (*EM2C/CNRS/CS*) and **Benjamin Graille** (*LMO/Université Paris-Saclay*)
+- Plasma discharges and electric propulsion - **Alejandro Alvarez** (*LPP/École polytechnique*) and **Louis Reboul** (*ONERA*)
+- DNS of lithium-ion batteries based on high-resolution 3D images of porous electrode microstructures - **Ali Asad** (*TotalEnergies*) and **Laurent François** (*ONERA*)
+- Sharp interface method for low Mach two-phase flows - **Nicolas Grenier** (*LISN/Université Paris-Saclay*) and **Christian Tenaud** (*EM2C/CNRS/CS*)
+- Low-Mach reactive flows - **Christian Tenaud** (*EM2C/CNRS/CS*)
+- Interfacial flow simulation - **Giuseppe Orlando** and **Ward Haegeman** (*CMAP/Ecole polytechnique*), **Samuel Kokh** (*CEA/MdlS*), **Joël Dupays** and **Clément Le Touze** (*ONERA*), **Marica Pelanti** (*ENSTA/IP Paris*), **Khaled Saleh** (*Aix-Marseille Université*), **Jean-Marc Hérard** (*EDF*)
+- Mathematical modeling and simulation of non-equilibrium plasmas for the prediction of electric propulsion - **Teddy Pichard** and **Zoubaïr Tazakkati** (*CMAP/École polytechnique*)
+- Simulation analysis on the Hydrogen risk - **Luc Lecointre**, **Pierre-Alexandre Masset**, **Etienne Studer** (*CEA*) and **Christian Tenaud** (*EM2C/CNRS/CS*) -->
+<!-- {{< include sections/examples.qmd >}} -->
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="figures/logo_HPC@Maths.jpg" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>Exa-MA discussion session <img width="5%" src="figures/by-sa.png"> 26 June 2026</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="talk_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="talk_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="talk_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="talk_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
